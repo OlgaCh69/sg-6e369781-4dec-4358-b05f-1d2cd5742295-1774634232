@@ -158,7 +158,7 @@ export default function Pricing() {
                   </ul>
                   {tier.stripeEnabled ? (
                     <Button 
-                      onClick={() => handleCheckout(tier.id)}
+                      onClick={() => handleCheckout(tier.id as "starter" | "growth")}
                       disabled={loading === tier.id}
                       className="w-full" 
                       variant={tier.popular ? "default" : "outline"} 
