@@ -2,7 +2,7 @@ import { SEO } from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import Link from "next/link";
-import { ArrowRight, Zap, DollarSign, TrendingUp, CheckCircle2, Users, Clock, Target } from "lucide-react";
+import { ArrowRight, Zap, DollarSign, TrendingUp, CheckCircle2, Users, Clock, Target, MessageSquare, Calendar } from "lucide-react";
 
 export default function Home() {
   return (
@@ -182,6 +182,105 @@ export default function Home() {
                 View All Solutions <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
             </Button>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 bg-gradient-to-br from-accent/10 via-background to-primary/10">
+        <div className="container">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <div className="inline-block mb-4 px-4 py-1 bg-accent/10 rounded-full text-sm font-medium text-accent">
+                Featured Solution
+              </div>
+              <h2 className="text-3xl md:text-5xl font-heading font-bold mb-6">
+                Turn DMs into bookings—automatically.
+              </h2>
+              <p className="text-xl text-muted-foreground mb-6">
+                Connect WhatsApp, Instagram, Facebook Messenger, and website chat to your scheduling system. Customers book appointments 24/7 while you sleep.
+              </p>
+              <ul className="space-y-4 mb-8">
+                <li className="flex items-start">
+                  <CheckCircle2 className="h-6 w-6 text-neon-green mr-3 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <div className="font-semibold">Omnichannel Chat Capture</div>
+                    <div className="text-muted-foreground">WhatsApp + Instagram DMs + Facebook Messenger + website chat</div>
+                  </div>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle2 className="h-6 w-6 text-neon-green mr-3 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <div className="font-semibold">AI-Powered Qualification</div>
+                    <div className="text-muted-foreground">Auto-answer FAQs, collect requirements, check availability, book appointments</div>
+                  </div>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle2 className="h-6 w-6 text-neon-green mr-3 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <div className="font-semibold">Automated Reminders</div>
+                    <div className="text-muted-foreground">Reduce no-shows with confirmation + reminder sequences via email/SMS/WhatsApp</div>
+                  </div>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle2 className="h-6 w-6 text-neon-green mr-3 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <div className="font-semibold">CRM Integration</div>
+                    <div className="text-muted-foreground">Every lead auto-saved with full conversation history and booking details</div>
+                  </div>
+                </li>
+              </ul>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Button asChild size="lg">
+                  <Link href="/solutions/smart-booking">
+                    Learn More <ArrowRight className="ml-2 h-5 w-5" />
+                  </Link>
+                </Button>
+                <Button asChild size="lg" variant="outline">
+                  <Link href="/contact">Book Free Audit</Link>
+                </Button>
+              </div>
+            </div>
+
+            <div className="relative">
+              <div className="grid grid-cols-2 gap-4">
+                <Card className="p-6 hover:shadow-lg transition-shadow">
+                  <MessageSquare className="h-8 w-8 text-accent mb-3" />
+                  <div className="text-2xl font-heading font-bold text-primary mb-1">24/7</div>
+                  <div className="text-sm text-muted-foreground">Response time</div>
+                </Card>
+                <Card className="p-6 hover:shadow-lg transition-shadow">
+                  <Calendar className="h-8 w-8 text-neon-green mb-3" />
+                  <div className="text-2xl font-heading font-bold text-primary mb-1">40-60%</div>
+                  <div className="text-sm text-muted-foreground">More bookings (example)</div>
+                </Card>
+                <Card className="p-6 hover:shadow-lg transition-shadow">
+                  <Clock className="h-8 w-8 text-primary mb-3" />
+                  <div className="text-2xl font-heading font-bold text-primary mb-1">15+ hrs</div>
+                  <div className="text-sm text-muted-foreground">Saved per week</div>
+                </Card>
+                <Card className="p-6 hover:shadow-lg transition-shadow">
+                  <Target className="h-8 w-8 text-accent mb-3" />
+                  <div className="text-2xl font-heading font-bold text-primary mb-1">30-50%</div>
+                  <div className="text-sm text-muted-foreground">Fewer no-shows (example)</div>
+                </Card>
+              </div>
+              <div className="absolute -top-4 -right-4 w-32 h-32 bg-gradient-to-br from-accent to-primary rounded-full blur-3xl opacity-20"></div>
+              <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-gradient-to-br from-neon-green to-accent rounded-full blur-3xl opacity-20"></div>
+            </div>
+          </div>
+
+          <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            {[
+              { label: "Property Companies", desc: "Schedule viewings automatically" },
+              { label: "Medical Clinics", desc: "Book appointments 24/7" },
+              { label: "Restaurants", desc: "Manage reservations + waitlists" },
+              { label: "Service Businesses", desc: "Book site visits instantly" }
+            ].map((industry, index) => (
+              <div key={index} className="p-4">
+                <div className="font-semibold mb-1">{industry.label}</div>
+                <div className="text-sm text-muted-foreground">{industry.desc}</div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
