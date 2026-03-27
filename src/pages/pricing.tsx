@@ -3,13 +3,50 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import Link from "next/link";
 import { Check, ArrowRight, Zap } from "lucide-react";
+import { useState } from "react";
+import { loadStripe } from "@stripe/stripe-js";
+
+const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || "");
 
 export default function Pricing() {
+  const [loading, setLoading] = useState<string | null>(null);
+
+  const handleCheckout = async (tier: "starter" | "growth") => {
+    setLoading(tier);
+    
+    try {
+      const response = await fetch("/api/create-checkout-session", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ tier }),
+      });
+
+      const { sessionId } = await response.json();
+      const stripe = await stripePromise;
+
+      if (stripe) {
+        const { error } = await stripe.redirectToCheckout({ sessionId });
+        if (error) {
+          console.error("Stripe checkout error:", error);
+          alert("Payment failed. Please try again.");
+        }
+      }
+    } catch (error) {
+      console.error("Checkout error:", error);
+      alert("Something went wrong. Please try again.");
+    } finally {
+      setLoading(null);
+    }
+  };
+
   const tiers = [
     {
+      id: "starter" as const,
       name: "Starter",
       description: "Perfect for single workflow automation",
-      price: "Starting at $2,500",
+      price: "€2,500",
       period: "one-time + monthly maintenance",
       features: [
         "1 core automation workflow",
@@ -20,12 +57,14 @@ export default function Pricing() {
         "2-3 week delivery"
       ],
       cta: "Get Started",
-      popular: false
+      popular: false,
+      stripeEnabled: true,
     },
     {
+      id: "growth" as const,
       name: "Growth",
       description: "Multi-workflow automation with CRM integration",
-      price: "Starting at $7,500",
+      price: "€7,500",
       period: "one-time + monthly maintenance",
       features: [
         "3-5 automation workflows",
@@ -38,9 +77,11 @@ export default function Pricing() {
         "Monthly performance reports"
       ],
       cta: "Get Started",
-      popular: true
+      popular: true,
+      stripeEnabled: true,
     },
     {
+      id: "scale" as const,
       name: "Scale",
       description: "Enterprise automation with ongoing optimization",
       price: "Custom pricing",
@@ -57,7 +98,8 @@ export default function Pricing() {
         "Advanced analytics & reporting"
       ],
       cta: "Contact Sales",
-      popular: false
+      popular: false,
+      stripeEnabled: false,
     }
   ];
 
@@ -114,11 +156,23 @@ export default function Pricing() {
                       </li>
                     ))}
                   </ul>
-                  <Button asChild className="w-full" variant={tier.popular ? "default" : "outline"} size="lg">
-                    <Link href="/contact">
-                      {tier.cta} <ArrowRight className="ml-2 h-4 w-4" />
-                    </Link>
-                  </Button>
+                  {tier.stripeEnabled ? (
+                    <Button 
+                      onClick={() => handleCheckout(tier.id)}
+                      disabled={loading === tier.id}
+                      className="w-full" 
+                      variant={tier.popular ? "default" : "outline"} 
+                      size="lg"
+                    >
+                      {loading === tier.id ? "Processing..." : tier.cta} <ArrowRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  ) : (
+                    <Button asChild className="w-full" variant={tier.popular ? "default" : "outline"} size="lg">
+                      <Link href="/contact">
+                        {tier.cta} <ArrowRight className="ml-2 h-4 w-4" />
+                      </Link>
+                    </Button>
+                  )}
                 </CardContent>
               </Card>
             ))}
@@ -235,7 +289,7 @@ export default function Pricing() {
                 },
                 {
                   q: "Do you offer monthly retainers for ongoing optimization?",
-                  a: "Yes. After the initial build, we offer monthly retainer packages for ongoing optimization, updates, and new workflow additions. Pricing starts at $500/month depending on support level."
+                  a: "Yes. After the initial build, we offer monthly retainer packages for ongoing optimization, updates, and new workflow additions. Pricing starts at €500/month depending on support level."
                 },
                 {
                   q: "What if I need changes after launch?",

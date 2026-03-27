@@ -20,6 +20,7 @@ export const STRIPE_PRODUCTS = {
     name: "Starter Package",
     description: "Perfect for single workflow automation",
     price: 2500,
+    currency: "eur",
     features: [
       "1 automated workflow",
       "2 tool integrations",
@@ -32,7 +33,8 @@ export const STRIPE_PRODUCTS = {
   growth: {
     name: "Growth Package",
     description: "Multi-workflow automation + CRM",
-    price: 5000,
+    price: 7500,
+    currency: "eur",
     features: [
       "3-5 automated workflows",
       "5+ tool integrations",
@@ -46,6 +48,7 @@ export const STRIPE_PRODUCTS = {
     name: "Scale Package",
     description: "Enterprise automation + ongoing optimization",
     price: 0, // Custom pricing
+    currency: "eur",
     features: [
       "Unlimited workflows",
       "Custom integrations + API development",
