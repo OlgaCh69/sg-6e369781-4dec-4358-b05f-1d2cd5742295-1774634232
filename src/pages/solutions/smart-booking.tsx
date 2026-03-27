@@ -7,7 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, MessageSquare, Calendar, Clock, Users, Zap, Bell, BarChart3, Shield, Globe, Smartphone } from "lucide-react";
+import { ArrowRight, CheckCircle2, MessageSquare, Calendar, Clock, Users, Zap, Bell, BarChart3, Shield, Globe, Smartphone, TrendingUp } from "lucide-react";
 
 export default function SmartBooking() {
   return (
