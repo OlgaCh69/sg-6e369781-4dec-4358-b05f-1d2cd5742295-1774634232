@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Mail, Phone, Calendar, CheckCircle2 } from "lucide-react";
 import { useState } from "react";
+import Link from "next/link";
 
 export default function Contact() {
   const [formSubmitted, setFormSubmitted] = useState(false);
@@ -53,10 +54,10 @@ export default function Contact() {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button asChild variant="outline" size="lg">
-                  <a href="/">Back to Home</a>
+                  <Link href="/">Back to Home</Link>
                 </Button>
                 <Button asChild size="lg">
-                  <a href="/solutions">Browse Solutions</a>
+                  <Link href="/solutions">Browse Solutions</Link>
                 </Button>
               </div>
             </div>
@@ -204,7 +205,7 @@ export default function Contact() {
 
                     <p className="text-sm text-muted-foreground text-center">
                       By submitting this form, you agree to our{" "}
-                      <a href="/privacy" className="text-primary hover:underline">Privacy Policy</a>
+                      <Link href="/privacy" className="text-primary hover:underline">Privacy Policy</Link>
                     </p>
                   </form>
                 </CardContent>
@@ -286,13 +287,13 @@ export default function Contact() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button asChild variant="outline" size="lg">
-                <a href="/solutions">View Solutions</a>
+                <Link href="/solutions">View Solutions</Link>
               </Button>
               <Button asChild variant="outline" size="lg">
-                <a href="/case-studies">See Case Studies</a>
+                <Link href="/case-studies">See Case Studies</Link>
               </Button>
               <Button asChild variant="outline" size="lg">
-                <a href="/pricing">View Pricing</a>
+                <Link href="/pricing">View Pricing</Link>
               </Button>
             </div>
           </div>
